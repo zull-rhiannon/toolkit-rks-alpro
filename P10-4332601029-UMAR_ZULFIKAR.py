@@ -63,9 +63,20 @@ def menu_integritas(): # akan membuat fungsi dengan nama menu_integritas
             f.write(sekarang) # akan menulis hash sekarang ke dalam berkas baseline dengan nama_baseline
         print("Baseline disimpan ke", nama_baseline) # akan menampilkan teks Baseline disimpan ke nama_baseline, yang menunjukkan bahwa baseline hash telah disimpan ke berkas baseline
 
-
-
-
+def main(): # akan membuat fungsi dengan nama main yang akan menjadi titik masuk utama program
+    ports = muat("ports.txt")   # Soal 3: dimuat saat program mulai
+    while True: # akan membuat loop tak terbatas yang akan terus meminta input dari pengguna hingga pengguna memilih untuk keluar
+        pilih = input("Pilih [1/2/3/0]: ").strip() # akan meminta input pilihan dari pengguna, menghapus spasi di awal dan akhir, dan menyimpannya ke dalam variabel pilih
+        if pilih == "1": # akan memeriksa apakah pilihan pengguna adalah "1"
+            menu_cek_port(ports) # jika pilihan pengguna adalah "1", maka akan memanggil fungsi menu_cek_port dengan parameter ports
+        elif pilih == "2": # akan memeriksa apakah pilihan pengguna adalah "2"
+            menu_hash() # jika pilihan pengguna adalah "2", maka akan memanggil fungsi menu_hash
+        elif pilih == "3":      # Soal 1 # akan memeriksa apakah pilihan pengguna adalah "3"
+            menu_integritas() # jika pilihan pengguna adalah "3", maka akan memanggil fungsi menu_integritas
+        elif pilih == "0": # akan memeriksa apakah pilihan pengguna adalah "0"
+            break # jika pilihan pengguna adalah "0", maka akan keluar dari loop dan menghentikan program
+        else:
+            print("Pilihan", pilih, "tidak dikenal.") # jika pilihan pengguna tidak dikenal tidak diantara 1, 2, 3, 0, maka akan menampilkan teks Pilihan (nomor yang dipilih) tidak dikenal.
 
 if __name__ == "__main__": # akan memeriksa apakah modul ini dijalankan sebagai program utama, jika ya maka akan memanggil fungsi main()
     main() # akan memanggil fungsi main() untuk menjalankan program utama
